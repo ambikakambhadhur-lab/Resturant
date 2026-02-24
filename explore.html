@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.....css"> 
+    </head>
+<body>
+  <!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">🌿 Spice Garden</div>
+
+    <div class="hamburger" onclick="toggleMenu()">
+        ☰
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="service.html">Service</a></li>
+        <li><a href="about us.html">About Us</a></li>
+        <li><a href="review.html">Review</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</nav>
+
+
+    <h1>Explore The Ambiance</h1>
+    <p>A restaurant’s ambiance is the silent welcome that guests feel the moment they step inside. Soft lighting, comfortable seating, gentle music, and tasteful décor work together to create a mood that makes people relax and enjoy their time. The aroma of fresh food, the warmth of friendly service, and the subtle background sounds of conversation and laughter all add to the experience. A well-designed ambiance reflects the restaurant’s theme and personality—whether it is luxurious and elegant, cozy and homely, or modern and vibrant. When the ambiance is right, a meal becomes more than just food; it turns into a memorable experience that guests want to return to again and again.</p>
+    <div class="gallery">
+    <img src="c:\Users\OM PRAKASH\Downloads\amb1.jpg" onclick="openimage(this.src)">
+    <img src="c:\Users\OM PRAKASH\Downloads\ambiance 1.webp" onclick="openimage(this.src)">
+    <img src="c:\Users\OM PRAKASH\Downloads\amb 2.jpg" onclick="openimage(this.src)">
+    <img src="c:\Users\OM PRAKASH\Downloads\amb 3.jpg" onclick="openimage(this.src)">
+    <img src="c:\Users\OM PRAKASH\Downloads\amb5.jpg" onclick="openimage(this.src)">
+    <img src="c:\Users\OM PRAKASH\Downloads\amb6.webp" onclick="openimage(this.src)">
+    <img src="c:\Users\OM PRAKASH\Downloads\amb7.jpg" onclick="openimage(this.src)">
+    <img src="c:\Users\OM PRAKASH\Downloads\amb8.jpg" onclick="openimage(this.src)">
+    <img src="c:\Users\OM PRAKASH\Downloads\amb10.jpg" onclick="openimage(this.src)">
+    <img src="c:\Users\OM PRAKASH\Downloads\amb11.png" onclick="openimage(this.src)">
+    </div>
+
+    <p>At Spice Garden, we believe dining should feel like home. Our comfortable seating, warm lighting, and friendly environment make it the perfect place for families to relax and enjoy quality time together. Every corner is designed to make you feel welcomed and valued.come,enjoy the ambiance and light up the sparkle.</p>
+    
+    <!--popup image-->
+    <div class="popup" id="popup">
+    <span onclick="closeimage()">x</span>
+    <img  id="popup-img">
+    </div>
+    <script>
+function toggleMenu(){
+    document.getElementById("navLinks").classList.toggle("show");
+}
+</script>
+    
+</body>
+</html>

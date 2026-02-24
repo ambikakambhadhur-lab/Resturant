@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Billing Page</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f5f5f5;
+    padding:20px;
+}
+.container{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px #ccc;
+}
+h1{text-align:center;}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+th,td{
+    border-bottom:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+.qty-btn{
+    padding:5px 10px;
+    background:#ff9800;
+    border:none;
+    color:white;
+    cursor:pointer;
+}
+.remove{
+    background:red;
+    color:white;
+    border:none;
+    padding:5px 10px;
+    cursor:pointer;
+}
+
+.summary{
+    margin-top:20px;
+    text-align:right;
+    font-size:18px;
+}
+
+input,select{
+    padding:10px;
+    width:100%;
+    margin-top:10px;
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    margin-top:15px;
+    cursor:pointer;
+    font-size:16px;
+}
+.print{background:green;color:white;}
+.clear{background:red;color:white;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>🧾 Billing</h1>
+
+<!-- Customer -->
+<h3>Customer Details</h3>
+<input id="custName" placeholder="Customer Name">
+<input id="custPhone" placeholder="Phone Number">
+<input id="custaddress" placeholder="customer address">
+
+<table id="billTable">
+<tr>
+<th>Item</th>
+<th>Price</th>
+<th>Qty</th>
+<th>Total</th>
+<th>Action</th>
+</tr>
+</table>
+
+<div class="summary">
+<p>Sub Total : ₹ <span id="subTotal">0</span></p>
+<p>GST (5%) : ₹ <span id="gst">0</span></p>
+<h2>Grand Total : ₹ <span id="grandTotal">0</span></h2>
+</div>
+
+<select id="payment">
+<option>Cash</option>
+<option>UPI</option>
+<option>Card</option>
+</select>
+
+<button class="print" onclick="printBill()">Print Bill</button>
+<button class="clear" onclick="clearCart()">Clear Cart</button>
+
+</div>
+
+<script>
+
+// 🔴 Sample cart data (Menu page nundi kuda send cheyyachu)
+let cart = [
+ {name:"Chicken Biriyani", price:350, qty:1},
+ {name:"Veg Meals", price:120, qty:1},
+ {name:"Fried Rice's",price:190,qty:1},
+ {name:"Burger and Sandwich",price:200,qty:1},
+ {name:"Pizza",price:245,qty:1},
+ {name:"Veg Curries",price:190,qty:1},
+ {name:"Naans and Rotis",price:99,qty:1},
+ {name:"Non-Veg curries",price:280,qty:1},
+ {name:"Paneer Tikka Masala",price:340,qty:1},
+ {name:"Babycorn Fry",price:259,qty:1},
+ {name:"Apricot Delight",price:290,qty:1},
+ {name:"BlueBerry Mocktail",price:159,qty:1},
+ {name:"Paneer Butter Masala",price:390,qty:1},
+ {name:"Kaju Masala Curry",price:360,qty:1},
+ {name:"Dargon Paneer",price:265,qty:1},
+ {name:"Malai Kofta",price:410,qty:1},
+ {name:"Creamy Mushroom",price:370,qty:1},
+ {name:"Broccoli and cheese cassrole",price:430,qty:1},
+ {nme:"Crispy sweetcorn Nugets",price:380,qty:1},
+ {name:"Tandoori Veg Momos",price:200,qty:1},
+ {name:"Fried Veg Momos",price:160,qty:1},
+ {name:"Sweetcorn Cheese Balls",price:325,qty:1},
+ {name:"Chill Paneer",price:390,qty:1},
+ {name:"Kaju Pakodi",price:320,qty:1},
+ {name:"Natukodi Pulusu",price:350,qty:1},
+ {name:"Ragi Sangati",price:165,qty:1},
+];
+
+function loadCart(){
+    let table = document.getElementById("billTable");
+    table.innerHTML = `
+    <tr>
+      <th>Item</th><th>Price</th><th>Qty</th><th>Total</th><th>Action</th>
+    </tr>`;
+
+    cart.forEach((item,index)=>{
+        let total = item.price * item.qty;
+
+        table.innerHTML += `
+        <tr>
+          <td>${item.name}</td>
+          <td>₹${item.price}</td>
+          <td>
+            <button class="qty-btn" onclick="changeQty(${index},-1)">-</button>
+            ${item.qty}
+            <button class="qty-btn" onclick="changeQty(${index},1)">+</button>
+          </td>
+          <td>₹${total}</td>
+          <td><button class="remove" onclick="removeItem(${index})">X</button></td>
+        </tr>`;
+    });
+
+    calculateTotal();
+}
+
+function changeQty(index,change){
+    cart[index].qty += change;
+    if(cart[index].qty<=0) cart.splice(index,1);
+    loadCart();
+}
+
+function removeItem(index){
+    cart.splice(index,1);
+    loadCart();
+}
+
+function calculateTotal(){
+     let subtotal = 0;
+    cart.forEach(item=>{
+        subtotal += item.price * item.qty;
+    });
+
+    let gst = subtotal * 0.05;
+    let grand = subtotal + gst;
+
+    document.getElementById("subTotal").innerText = subtotal.toFixed(2);
+    document.getElementById("gst").innerText = gst.toFixed(2);
+    document.getElementById("grandTotal").innerText = grand.toFixed(2);
+}
+
+function clearCart(){
+    cart = [];
+    loadCart();
+}
+
+function printBill(){
+    let name = document.getElementById("custName").value;
+    let phone = document.getElementById("custPhone").value;
+    let pay = document.getElementById("payment").value;
+
+    alert("Bill Printed ✅\nCustomer: "+name+"\nPayment: "+pay);
+    window.print();
+}
+
+loadCart();
+
+</script>
+</body>
+</html>

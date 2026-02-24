@@ -1,0 +1,64 @@
+body{
+    background: #ae9974;
+}
+    
+    
+    /* NAVBAR STYLE */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#111;
+    padding:15px 20px;
+    color:white;
+}
+
+.logo{
+    font-size:20px;
+    font-weight:bold;
+}
+
+.nav-links{
+    list-style:none;
+    display:flex;
+    gap:20px;
+}
+
+.nav-links li a{
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+}
+
+.nav-links li a:hover{
+    color:#ffcc00;
+}
+
+/* HAMBURGER */
+.hamburger{
+    display:none;
+    font-size:25px;
+    cursor:pointer;
+}
+
+/* MOBILE VIEW */
+@media (max-width:768px){
+    .nav-links{
+        display:none;
+        flex-direction:column;
+        background:#111;
+        position:absolute;
+        top:60px;
+        right:0;
+        width:200px;
+        padding:20px;
+    }
+
+    .nav-links.show{
+        display:flex;
+    }
+
+    .hamburger{
+        display:block;
+    }
+}
